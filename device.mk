@@ -153,6 +153,14 @@ PRODUCT_PACKAGES += \
     android.hardware.fastboot-service.example_recovery \
     fastbootd
 
+# GameBar
+# Not inheriting packages/apps/GameBar/gamebar.mk on purpose: its init.gamebar.rc
+# chmods battery/GPU/DDR nodes to 0660 system:system, which only takes away
+# world-read. On Pong those nodes are already 0444/0644, so GameBar (uid system)
+# reads them fine without it. Its sepolicy is included from BoardConfig.mk.
+PRODUCT_PACKAGES += \
+    GameBar
+
 # Generic ramdisk
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
