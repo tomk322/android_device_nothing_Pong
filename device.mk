@@ -296,6 +296,10 @@ PRODUCT_PACKAGES += \
     NTWifiResMainlineTarget \
     NTWifiResTarget
 
+# GrapheneOS connectivity check servers
+PRODUCT_PACKAGES += \
+    NetworkStackConnChecksOverlay
+
 # NCM overlays
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay
