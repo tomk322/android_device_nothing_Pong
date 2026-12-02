@@ -26,7 +26,11 @@ AB_OTA_PARTITIONS += \
 
 # Architecture
 TARGET_ARCH := arm64
-TARGET_ARCH_VARIANT := armv8-2a-dotprod
+# armv8-5a enables Soong's "branchprot" feature (-mbranch-protection=standard:
+# PAC return-address signing + BTI) for all platform code. The SM8475 cores are
+# ARMv9.0 and support both. Don't use armv9-a: it lets clang auto-vectorize to
+# SVE2, which Qualcomm doesn't expose on this SoC.
+TARGET_ARCH_VARIANT := armv8-5a
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_VARIANT := generic
 TARGET_CPU_VARIANT_RUNTIME := kryo300
