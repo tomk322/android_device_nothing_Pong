@@ -4,3 +4,12 @@ ro.camera.req.                   u:object_r:exported_system_prop:s0
 
 # Fingerprint
 fingerprint.disable.study        u:object_r:system_fingerprint_prop:s0
+
+# Android 16 sets ro.build.version.sdk_full (e.g. "36.1") but the platform
+# property_contexts doesn't label it, so it falls back to default_prop, which
+# only coredomain may read. The Connectivity BPF headers (libmeminfo static
+# initializer) abort() when they can't read it. With exec spawning, apps in
+# non-coredomain domains (glyph_app, gamebar_app, vendor_qtidataservices_app)
+# run that initializer themselves instead of inheriting zygote's state, and
+# crash on startup. AOSP's microdroid policy labels it build_prop too.
+ro.build.version.sdk_full        u:object_r:build_prop:s0 exact string
