@@ -1,0 +1,6 @@
+# hardened_malloc puts guard pages between slabs and allocations, which needs
+# far more memory mappings per process than the kernel default (65530).
+# Installed on system_ext so it runs in the init domain (vendor_init cannot
+# write vm.max_map_count). Same value as GrapheneOS's init.rc.
+on init
+    write /proc/sys/vm/max_map_count 1048576

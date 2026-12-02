@@ -164,6 +164,10 @@ PRODUCT_PACKAGES += \
 # Generic ramdisk
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
+# hardened_malloc
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/init/init.hardened_malloc.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.hardened_malloc.rc
+
 # GPS
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/gps/gps.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gps.conf \
