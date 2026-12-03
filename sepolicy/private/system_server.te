@@ -1,0 +1,2 @@
+# KeyguardStateMonitor sets security.deny_new_usb on lock state changes
+set_prop(system_server, deny_new_usb_prop)

@@ -1,0 +1,18 @@
+# Block newly connected USB peripherals (USB host mode) while the device is
+# locked. system_server sets security.deny_new_usb from the keyguard state and
+# persist.security.deny_new_usb (dynamic, the default; enabled; disabled).
+# Deny from early boot so peripherals stay blocked before the first unlock.
+on early-init
+    write /proc/sys/kernel/deny_new_usb 1
+
+on property:persist.security.deny_new_usb=disabled
+    write /proc/sys/kernel/deny_new_usb 0
+
+on property:persist.security.deny_new_usb=enabled
+    write /proc/sys/kernel/deny_new_usb 1
+
+on property:security.deny_new_usb=0
+    write /proc/sys/kernel/deny_new_usb 0
+
+on property:security.deny_new_usb=1
+    write /proc/sys/kernel/deny_new_usb 1

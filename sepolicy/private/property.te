@@ -1,0 +1,2 @@
+# kernel.deny_new_usb (see init/init.deny_new_usb.rc)
+system_internal_prop(deny_new_usb_prop)
