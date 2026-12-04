@@ -1,3 +1,4 @@
+susfs_guard_lkm.ko
 msm_sysstats.ko
 zsmalloc.ko
 lzo.ko
