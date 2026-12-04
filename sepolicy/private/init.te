@@ -1,0 +1,2 @@
+# The auto-reboot timer in init uses CLOCK_BOOTTIME_ALARM so it fires during deep sleep
+allow init self:global_capability2_class_set wake_alarm;

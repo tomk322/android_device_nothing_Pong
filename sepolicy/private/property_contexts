@@ -17,3 +17,6 @@ ro.build.version.sdk_full        u:object_r:build_prop:s0 exact string
 # kernel.deny_new_usb
 persist.security.deny_new_usb    u:object_r:deny_new_usb_prop:s0 exact enum dynamic enabled disabled
 security.deny_new_usb            u:object_r:deny_new_usb_prop:s0 exact bool
+
+# Auto-reboot timer control, special-cased by init
+sys.auto_reboot_ctl              u:object_r:auto_reboot_ctl_prop:s0 exact string
