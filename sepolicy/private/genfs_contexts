@@ -1,2 +1,6 @@
 # Simulated temp
 genfscon proc /shell-temp      u:object_r:proc_simulated_temp:s0
+# fs.protected_fifos / fs.protected_regular (written by init.rc; AOSP only labels
+# protected_hardlinks/protected_symlinks)
+genfscon proc /sys/fs/protected_fifos u:object_r:proc_security:s0
+genfscon proc /sys/fs/protected_regular u:object_r:proc_security:s0
