@@ -1,0 +1,6 @@
+# Exec spawning (GrapheneOS): every app process re-runs Build/ART initialization in its own
+# domain instead of inheriting zygote's already-initialized state, so app domains try to read
+# properties that only zygote is allowed to read. The reads fail harmlessly (the values fall
+# back to defaults); hide the resulting denial noise without granting anything.
+dontaudit appdomain build_attestation_prop:file read;
+dontaudit appdomain odsign_prop:file read;
