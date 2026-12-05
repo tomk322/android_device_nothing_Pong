@@ -19,3 +19,23 @@ ro.camerax.extensions.enabled=true
 
 # GMS
 ro.opa.eligible_device=true
+
+# ART: no JIT. Apps are compiled ahead of time with the "speed" filter instead (GrapheneOS).
+# boot-after-ota stays speed-profile so the first boot after an update doesn't fully compile every
+# app; background dexopt then compiles everything with "speed".
+dalvik.vm.usejit=false
+pm.dexopt.post-boot=speed
+pm.dexopt.first-boot=speed
+pm.dexopt.boot-after-ota=speed-profile
+pm.dexopt.boot-after-mainline-update=speed
+pm.dexopt.install=speed
+pm.dexopt.install-fast=speed
+pm.dexopt.install-bulk=speed
+pm.dexopt.install-bulk-secondary=speed
+pm.dexopt.install-bulk-downgraded=speed
+pm.dexopt.install-bulk-secondary-downgraded=speed
+pm.dexopt.bg-dexopt=speed
+pm.dexopt.ab-ota=speed
+pm.dexopt.inactive=speed
+pm.dexopt.cmdline=speed
+pm.dexopt.shared=speed

@@ -161,6 +161,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     GameBar
 
+# ART: no JIT (see product.prop), so compile preinstalled code fully ahead of time.
+# Apps with a profile stay speed-profile at build time; background dexopt recompiles them
+# with "speed" on the device.
+PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := speed
+PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed
+
 # Generic ramdisk
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
