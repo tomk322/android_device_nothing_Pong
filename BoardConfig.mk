@@ -182,24 +182,47 @@ include packages/apps/GameBar/sepolicy/SEPolicy.mk
 
 # Verified Boot
 BOARD_AVB_ENABLE := true
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := true
 
+# With a private AVB key (vendor/lineage-priv/keys/avb.pem, whose public key is flashed to
+# avb_custom_key), every vbmeta image is signed with it and verification is enforced, so the
+# bootloader can be locked. The rollback indexes are the start of the build day (UTC): newer than
+# any stock OS security patch the bootloader may have stored, increasing with every day's build,
+# and stable within a day (Soong reads BOARD_AVB_ROLLBACK_INDEX too; BUILD_DATETIME isn't allowed
+# here). Otherwise (no private key), the AOSP test keys are used and verification is disabled.
+ifneq ($(wildcard vendor/lineage-priv/keys/avb.pem),)
+PONG_AVB_KEY_PATH := vendor/lineage-priv/keys/avb.pem
+PONG_AVB_ALGORITHM := SHA256_RSA4096
+PONG_AVB_ROLLBACK_INDEX := $(shell date -d 'TZ="GMT" $(shell date -u +%F)' +%s)
+BOARD_AVB_KEY_PATH := $(PONG_AVB_KEY_PATH)
+BOARD_AVB_ALGORITHM := $(PONG_AVB_ALGORITHM)
+BOARD_AVB_ROLLBACK_INDEX := $(PONG_AVB_ROLLBACK_INDEX)
+BOARD_AVB_RECOVERY_KEY_PATH := $(PONG_AVB_KEY_PATH)
+BOARD_AVB_RECOVERY_ALGORITHM := $(PONG_AVB_ALGORITHM)
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(PONG_AVB_KEY_PATH)
+BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := $(PONG_AVB_ALGORITHM)
+BOARD_AVB_VBMETA_VENDOR_KEY_PATH := $(PONG_AVB_KEY_PATH)
+BOARD_AVB_VBMETA_VENDOR_ALGORITHM := $(PONG_AVB_ALGORITHM)
+else
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
+PONG_AVB_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_RECOVERY_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
 BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_RECOVERY_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
+BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
+BOARD_AVB_VBMETA_VENDOR_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
+BOARD_AVB_VBMETA_VENDOR_ALGORITHM := SHA256_RSA2048
+endif
+
+BOARD_AVB_RECOVERY_ROLLBACK_INDEX := $(PONG_AVB_ROLLBACK_INDEX)
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 
 BOARD_AVB_VBMETA_SYSTEM := product system system_ext
-BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
-BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
-BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PONG_AVB_ROLLBACK_INDEX)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
 BOARD_AVB_VBMETA_VENDOR := odm vendor vendor_dlkm
-BOARD_AVB_VBMETA_VENDOR_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
-BOARD_AVB_VBMETA_VENDOR_ALGORITHM := SHA256_RSA2048
-BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX := $(PONG_AVB_ROLLBACK_INDEX)
 BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 3
 
 # WiFi
