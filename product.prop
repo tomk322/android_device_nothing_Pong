@@ -39,3 +39,8 @@ pm.dexopt.ab-ota=speed
 pm.dexopt.inactive=speed
 pm.dexopt.cmdline=speed
 pm.dexopt.shared=speed
+
+# Show "OEM unlocking" in Developer options. It controls the flag in the frp persistent data
+# block (ro.frp.pst), which the bootloader reads as its unlock ability
+# (fastboot flashing get_unlock_ability). Without this, Settings hides the toggle.
+ro.oem_unlock_supported=1
